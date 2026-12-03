@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>निवेदन तयार गर्नुहोस् — Nepali Application Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'Mukta', 'Noto Sans Devanagari', sans-serif;
+  background: linear-gradient(135deg, #e0e7ff 0%, #f0f4f8 50%, #e0f2fe 100%);
+  color: #1e293b;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+.app-header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  color: white;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.app-header p {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  margin-top: 0.2rem;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.main-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* ===== API KEY CONFIG ===== */
+.api-config {
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+}
+.api-config summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #92400e;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.api-config summary::before { content: '🔑'; }
+.api-config .api-inner {
+  margin-top: 0.75rem;
+}
+.api-config label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  color: #78350f;
+  font-size: 0.85rem;
+}
+.api-config input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid #d97706;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: monospace;
+  background: white;
+}
+.api-config input:focus {
+  outline: none;
+  border-color: #b45309;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+}
+.api-config .api-hint {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #92400e;
+}
+.api-config .api-hint a {
+  color: #b45309;
+  text-decoration: underline;
+}
+.api-status {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.api-status.connected { background: #dcfce7; color: #166534; }
+.api-status.missing { background: #fee2e2; color: #991b1b; }
+
+/* ===== FORM SECTIONS ===== */
+.form-section {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  padding: 1.5rem 1.25rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid #e2e8f0;
+  transition: box-shadow 0.2s;
+}
+.form-section:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+.section-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.section-icon.blue { background: #dbeafe; }
+.section-icon.green { background: #dcfce7; }
+.section-icon.purple { background: #ede9fe; }
+.section-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+.section-header .section-sub {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+/* ===== FORM FIELDS ===== */
+.field-group {
+  margin-bottom: 1.1rem;
+  position: relative;
+}
+.field-group:last-child { margin-bottom: 0; }
+.field-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #334155;
+  margin-bottom: 0.35rem;
+}
+.field-label .label-en {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-left: 0.3rem;
+}
+.field-label .required {
+  color: #ef4444;
+  margin-left: 0.15rem;
+}
+.field-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: 'Mukta', sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  background: white;
+}
+.field-input::placeholder {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+textarea.field-input {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.7;
+}
+textarea.field-input.small {
+  min-height: 80px;
+}
+input[type="tel"].field-input {
+  letter-spacing: 1px;
+}
+.field-hint {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin-top: 0.25rem;
+}
+.field-error {
+  font-size: 0.8rem;
+  color: #ef4444;
+  margin-top: 0.25rem;
+  display: none;
+}
+.field-group.has-error .field-input {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+.field-group.has-error .field-error {
+  display: block;
+}
+
+/* ===== AUTOCOMPLETE ===== */
+.autocomplete-wrapper { position: relative; }
+.autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1.5px solid #cbd5e1;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 50;
+  display: none;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+.autocomplete-list.show { display: block; }
+.autocomplete-item {
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.15s;
+  border-bottom: 1px solid #f1f5f9;
+}
+.autocomplete-item:last-child { border-bottom: none; }
+.autocomplete-item:hover, .autocomplete-item.active {
+  background: #eff6ff;
+  color: #1e40af;
+}
+.autocomplete-item mark {
+  background: #fef08a;
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* ===== GENERATE BUTTON ===== */
+.generate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-family: 'Mukta', sans-serif;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.35);
+  margin-bottom: 1.5rem;
+}
+.generate-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 25px rgba(37, 99, 235, 0.45);
+}
+.generate-btn:active {
+  transform: translateY(0);
+}
+.generate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+.generate-btn .btn-icon { font-size: 1.3rem; }
+
+/* ===== LOADING ===== */
+.loading-overlay {
+  display: none;
+  background: white;
+  border-radius: 16px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  border: 1px solid #e2e8f0;
+}
+.loading-overlay.show { display: block; }
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e2e8f0;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1e40af;
+}
+.loading-sub {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 0.3rem;
+}
+
+/* ===== RESULT SECTION ===== */
+.result-section {
+  display: none;
+  margin-bottom: 2rem;
+}
+.result-section.show { display: block; }
+.result-toolbar {
+  background: white;
+  border-radius: 12px 12px 0 0;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-bottom: none;
+  align-items: center;
+}
+.toolbar-btn {
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  font-size: 0.85rem;
+  font-family: 'Mukta', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #475569;
+}
+.toolbar-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+.toolbar-btn.active {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1e40af;
+}
+.toolbar-btn.primary {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+.toolbar-btn.primary:hover {
+  background: #1d4ed8;
+}
+.toolbar-spacer { flex: 1; }
+
+.document-container {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+}
+.document-editor {
+  padding: 2rem 1.5rem;
+  min-height: 400px;
+  font-size: 1rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  outline: none;
+  font-family: 'Mukta', sans-serif;
+  color: #1e293b;
+}
+.document-editor:focus {
+  box-shadow: inset 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+.document-editor[contenteditable="false"] {
+  background: #fafbfc;
+}
+
+/* ===== A4 PDF PREVIEW ===== */
+.a4-preview {
+  display: none;
+  background: #64748b;
+  padding: 2rem 1rem;
+  border-radius: 0 0 12px 12px;
+  overflow: auto;
+}
+.a4-preview.show { display: block; }
+.a4-page {
+  width: 210mm;
+  min-height: 297mm;
+  max-width: 100%;
+  background: white;
+  margin: 0 auto;
+  padding: 25mm 20mm 20mm 25mm;
+  box-shadow: 0 4px 25px rgba(0,0,0,0.3);
+  font-family: 'Mukta', sans-serif;
+  font-size: 12pt;
+  line-height: 2;
+  color: #000;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* ===== NOTIFICATION ===== */
+.notification {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  left: 1rem;
+  max-width: 500px;
+  margin-left: auto;
+  padding: 0.9rem 1.2rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  z-index: 1000;
+  transform: translateY(-120%);
+  transition: transform 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+.notification.show { transform: translateY(0); }
+.notification.success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.notification.error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.notification.info { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+/* ===== NEW APPLICATION BUTTON ===== */
+.new-app-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  background: white;
+  color: #2563eb;
+  border: 2px solid #2563eb;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Mukta', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-top: 1rem;
+}
+.new-app-btn:hover {
+  background: #eff6ff;
+}
+
+/* ===== FOOTER ===== */
+.app-footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .app-header h1 { font-size: 1.25rem; }
+  .form-section { padding: 1.25rem 1rem; }
+  .field-input { padding: 0.75rem 0.85rem; }
+  .document-editor { padding: 1.25rem 1rem; }
+  .a4-page { padding: 15mm 12mm; font-size: 11pt; }
+  .result-toolbar { padding: 0.5rem 0.6rem; gap: 0.35rem; }
+  .toolbar-btn { padding: 0.4rem 0.6rem; font-size: 0.8rem; }
+}
+@media (min-width: 768px) {
+  .main-container { padding: 1.5rem; }
+  .form-section { padding: 2rem 2rem; }
+  .document-editor { padding: 2.5rem 2.5rem; }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  body { background: white; }
+  .app-header, .api-config, .form-section, .generate-btn,
+  .loading-overlay, .result-toolbar, .new-app-btn, .app-footer,
+  .notification { display: none !important; }
+  .result-section { display: block !important; }
+  .document-container { border: none; }
+  .document-editor {
+    padding: 25mm 20mm 20mm 25mm;
+    font-size: 12pt;
+    min-height: auto;
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.3s ease-out; }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="app-header">
+  <h1>📝 निवेदन तयार गर्नुहोस्</h1>
+  <p>AI-Powered Nepali Application Generator</p>
+</header>
+
+<!-- ============ NOTIFICATION ============ -->
+<div id="notification" class="notification"></div>
+
+<!-- ============ MAIN CONTAINER ============ -->
+<div class="main-container">
+
+  <!-- ===== API KEY CONFIG ===== -->
+  <details class="api-config" id="apiConfig">
+    <summary>Gemini API Key सेटिङ</summary>
+    <div class="api-inner">
+      <label for="apiKey">तपाईंको Gemini API Key:</label>
+      <input type="password" id="apiKey" class="field-input" placeholder="AIza..." 
+             oninput="saveApiKey()" autocomplete="off">
+      <div class="api-hint">
+        नि:शुल्क API Key पाउन 
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> 
+        मा जानुहोस्।
+      </div>
+      <div id="apiStatus" class="api-status missing">API Key आवश्यक छ</div>
+    </div>
+  </details>
+
+  <!-- ===== FORM ===== -->
+  <form id="applicationForm" onsubmit="handleSubmit(event)" novalidate>
+
+    <!-- ==== SECTION 1: RECIPIENT / OFFICE ==== -->
+    <section class="form-section fade-in">
+      <div class="section-header">
+        <div class="section-icon blue">🏛️</div>
+        <div>
+          <h2>प्राप्तकर्ता / कार्यालय विवरण</h2>
+          <div class="section-sub">Recipient / Office Details</div>
+        </div>
+      </div>
+
+      <!-- 1. Designation -->
+      <div class="field-group" id="fg-designation">
+        <label class="field-label">
+          पद <span class="label-en">(Designation)</span>
+          <span class="required">*</span>
+        </label>
+        <div class="autocomplete-wrapper">
+          <input type="text" id="designation" class="field-input" 
+                 placeholder="जस्तै: प्रमुख जिल्ला अधिकारी, वडा अध्यक्ष..."
+                 data-autocomplete="designations" autocomplete="off">
+          <div class="autocomplete-list" id="ac-designation"></div>
+        </div>
+        <div class="field-error">कृपया पद लेख्नुहोस्।</div>
+      </div>
+
+      <!-- 2. Office Name -->
+      <div class="field-group" id="fg-officeName">
+        <label class="field-label">
+          कार्यालयको नाम <span class="label-en">(Office / Organization Name)</span>
+          <span class="required">*</span>
+        </label>
+        <div class="autocomplete-wrapper">
+          <input type="text" id="officeName" class="field-input" 
+                 placeholder="जस्तै: जिल्ला प्रशासन कार्यालय, नगरपालिका कार्यालय..."
+                 data-autocomplete="offices" autocomplete="off">
+          <div class="autocomplete-list" id="ac-officeName"></div>
+        </div>
+        <div class="field-error">कृपया कार्यालयको नाम लेख्नुहोस्।</div>
+      </div>
+
+      <!-- 3. Office Address -->
+      <div class="field-group" id="fg-officeAddress">
+        <label class="field-label">
+          कार्यालयको ठेगाना <span class="label-en">(Office Address)</span>
+        </label>
+        <input type="text" id="officeAddress" class="field-input" 
+               placeholder="जस्तै: काठमाडौं महानगरपालिका, वडा नं. ३२">
+      </div>
+
+      <!-- 4. District -->
+      <div class="field-group" id="fg-district">
+        <label class="field-label">
+          जिल्ला <span class="label-en">(District)</span>
+        </label>
+        <div class="autocomplete-wrapper">
+          <input type="text" id="district" class="field-input" 
+                 placeholder="जिल्ला खोज्नुहोस्..."
+                 data-autocomplete="districts" autocomplete="off">
+          <div class="autocomplete-list" id="ac-district"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==== SECTION 2: APPLICATION DETAILS ==== -->
+    <section class="form-section fade-in">
+      <div class="section-header">
+        <div class="section-icon green">📋</div>
+        <div>
+          <h2>निवेदन विवरण</h2>
+          <div class="section-sub">Application Details</div>
+        </div>
+      </div>
+
+      <!-- 5. Date (BS) -->
+      <div class="field-group" id="fg-date">
+        <label class="field-label">
+          मिति <span class="label-en">(Date — BS)</span>
+          <span class="required">*</span>
+        </label>
+        <input type="text" id="nepaliDate" class="field-input" 
+               placeholder="२०८३/०८/१४">
+        <div class="field-hint">स्वचालित रूपमा भरिएको छ। आवश्यक भएमा सम्पादन गर्नुहोस्।</div>
+      </div>
+
+      <!-- 6. Subject -->
+      <div class="field-group" id="fg-subject">
+        <label class="field-label">
+          विषय <span class="label-en">(Subject)</span>
+          <span class="required">*</span>
+        </label>
+        <input type="text" id="subject" class="field-input" 
+               placeholder="जस्तै: नागरिकता प्रमाणपत्र सिफारिसको लागि निवेदन">
+        <div class="field-error">कृपया विषय लेख्नुहोस्।</div>
+      </div>
+
+      <!-- 7. Application Purpose -->
+      <div class="field-group" id="fg-purpose">
+        <label class="field-label">
+          निवेदनको उद्देश्य <span class="label-en">(Application Purpose)</span>
+          <span class="required">*</span>
+        </label>
+        <textarea id="purpose" class="field-input" 
+                  placeholder="तपाईंको निवेदनको मुख्य उद्देश्य र कारण यहाँ विस्तृत रूपमा लेख्नुहोस्..."></textarea>
+        <div class="field-error">कृपया निवेदनको उद्देश्य लेख्नुहोस्।</div>
+      </div>
+
+      <!-- 8. Additional Info -->
+      <div class="field-group" id="fg-additional">
+        <label class="field-label">
+          थप जानकारी <span class="label-en">(Additional Information — Optional)</span>
+        </label>
+        <textarea id="additional" class="field-input small" 
+                  placeholder="कुनै थप जानकारी वा संलग्न कागजातहरूको विवरण..."></textarea>
+      </div>
+    </section>
+
+    <!-- ==== SECTION 3: APPLICANT DETAILS ==== -->
+    <section class="form-section fade-in">
+      <div class="section-header">
+        <div class="section-icon purple">👤</div>
+        <div>
+          <h2>निवेदकको विवरण</h2>
+          <div class="section-sub">Applicant Details</div>
+        </div>
+      </div>
+
+      <!-- 9. Full Name -->
+      <div class="field-group" id="fg-fullName">
+        <label class="field-label">
+          नाम थर <span class="label-en">(Full Name)</span>
+          <span class="required">*</span>
+        </label>
+        <input type="text" id="fullName" class="field-input" 
+               placeholder="तपाईंको पूरा नाम">
+        <div class="field-error">कृपया नाम लेख्नुहोस्।</div>
+      </div>
+
+      <!-- 10. Permanent Address -->
+      <div class="field-group" id="fg-permanentAddress">
+        <label class="field-label">
+          स्थायी ठेगाना <span class="label-en">(Permanent Address)</span>
+        </label>
+        <input type="text" id="permanentAddress" class="field-input" 
+               placeholder="जस्तै: काठमाडौं-१५, बालकुमारी">
+      </div>
+
+      <!-- 11. Current Address -->
+      <div class="field-group" id="fg-currentAddress">
+        <label class="field-label">
+          हालको ठेगाना <span class="label-en">(Current Address)</span>
+        </label>
+        <input type="text" id="currentAddress" class="field-input" 
+               placeholder="जस्तै: ललितपुर-३, पुल्चोक">
+      </div>
+
+      <!-- 12. Contact Number -->
+      <div class="field-group" id="fg-contact">
+        <label class="field-label">
+          सम्पर्क नम्बर <span class="label-en">(Contact Number)</span>
+        </label>
+        <input type="tel" id="contact" class="field-input" 
+               placeholder="98XXXXXXXX" inputmode="tel" pattern="[0-9]*">
+      </div>
+    </section>
+
+    <!-- ==== GENERATE BUTTON ==== -->
+    <button type="submit" class="generate-btn" id="generateBtn">
+      <span class="btn-icon">✨</span>
+      AI बाट निवेदन तयार गर्नुहोस्
+    </button>
+  </form>
+
+  <!-- ===== LOADING ===== -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text">AI ले निवेदन तयार गर्दैछ...</div>
+    <div class="loading-sub">कृपया केही सेकेन्ड पर्खनुहोस्</div>
+  </div>
+
+  <!-- ===== RESULT SECTION ===== -->
+  <div class="result-section" id="resultSection">
+    <div class="result-toolbar">
+      <button type="button" class="toolbar-btn active" id="btnEdit" onclick="toggleMode('edit')">
+        ✏️ सम्पादन
+      </button>
+      <button type="button" class="toolbar-btn" id="btnPreview" onclick="toggleMode('preview')">
+        👁️ पूर्वावलोकन
+      </button>
+      <div class="toolbar-spacer"></div>
+      <button type="button" class="toolbar-btn" onclick="copyToClipboard()">
+        📋 कपी
+      </button>
+      <button type="button" class="toolbar-btn" onclick="window.print()">
+        🖨️ प्रिन्ट
+      </button>
+      <button type="button" class="toolbar-btn primary" onclick="downloadPDF()">
+        📥 PDF डाउनलोड
+      </button>
+    </div>
+
+    <!-- Edit Mode -->
+    <div class="document-container" id="editContainer">
+      <div class="document-editor" id="documentEditor" contenteditable="true"></div>
+    </div>
+
+    <!-- Preview Mode (A4) -->
+    <div class="a4-preview" id="previewContainer">
+      <div class="a4-page" id="a4Page"></div>
+    </div>
+
+    <!-- New Application -->
+    <button type="button" class="new-app-btn" onclick="newApplication()">
+      📝 नयाँ निवेदन बनाउनुहोस्
+    </button>
+  </div>
+
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="app-footer">
+  निवेदन जनरेटर v1.0 — Powered by Gemini AI
+</footer>
+
+
+<!-- ============================================================ -->
+<!-- ======================== JAVASCRIPT ======================== -->
+<!-- ============================================================ -->
+<script>
+// ==========================================
+//  1. NEPALI BS DATE CONVERSION
+// ==========================================
+const BS_MONTHS_NP = [
+  'बैशाख','जेठ','असार','श्रावण','भदौ','असोज',
+  'कात्तिक','मंसिर','पौष','माघ','फाल्गुण','चैत्र'
+];
+const BS_CALENDAR = {
+  2070:[31,31,32,31,31,31,30,29,30,29,30,30],
+  2071:[31,31,32,31,32,30,30,29,30,29,30,30],
+  2072:[31,32,31,32,31,30,30,30,29,29,30,31],
+  2073:[31,31,32,31,31,31,30,29,30,29,30,30],
+  2074:[31,32,31,32,31,30,30,30,29,29,30,30],
+  2075:[31,32,31,32,31,30,30,30,29,30,29,31],
+  2076:[31,32,31,32,31,30,30,30,29,29,30,30],
+  2077:[31,31,32,31,31,31,30,29,30,29,30,30],
+  2078:[31,32,31,32,31,30,30,30,29,29,30,31],
+  2079:[30,32,31,32,31,30,30,30,29,30,29,31],
+  2080:[31,32,31,32,31,30,30,30,29,29,30,30],
+  2081:[31,31,32,31,31,31,30,29,30,29,30,30],
+  2082:[31,31,32,32,31,30,30,29,30,29,30,30],
+  2083:[31,32,31,32,31,30,30,30,29,29,30,31],
+  2084:[30,32,31,32,31,31,29,30,29,30,29,31],
+  2085:[31,31,32,31,31,31,30,29,30,29,30,30],
+  2086:[31,31,32,32,31,30,30,29,30,29,30,30],
+  2087:[31,32,31,32,31,30,30,30,29,29,30,31],
+  2088:[30,32,31,32,31,31,29,30,30,29,29,31],
+  2089:[31,31,32,31,31,31,30,29,30,29,30,30],
+  2090:[31,31,32,32,31,30,30,29,30,29,30,30],
+  2091:[31,32,31,32,31,30,30,30,29,29,30,31],
+  2092:[30,32,31,32,31,31,29,30,30,29,29,31],
+  2093:[31,31,32,31,31,31,30,29,30,29,30,30],
+  2094:[31,31,32,32,31,30,30,29,30,29,30,30],
+  2095:[31,32,31,32,31,30,30,30,29,29,30,31],
+};
+
+// Reference: BS 2070-01-01 = AD 2013-04-14
+const BS_REF_YEAR = 2070;
+const AD_REF = new Date(2013, 3, 14); // April 14, 2013
+
+function toNepaliNumeral(num) {
+  const digits = '०१२३४५६७८९';
+  return String(num).replace(/[0-9]/g, d => digits[d]);
+}
+
+function adToBS(adDate) {
+  const ad = new Date(adDate.getFullYear(), adDate.getMonth(), adDate.getDate());
+  const diffTime = ad.getTime() - AD_REF.getTime();
+  let totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+  
+  if (totalDays < 0) return { year: 2070, month: 1, day: 1 };
+  
+  let bsYear = BS_REF_YEAR;
+  let bsMonth = 0;
+  let bsDay = 1;
+  
+  while (totalDays > 0) {
+    const cal = BS_CALENDAR[bsYear];
+    if (!cal) break;
+    
+    const daysInMonth = cal[bsMonth];
+    if (totalDays < daysInMonth) {
+      bsDay = totalDays + 1;
+      break;
+    }
+    totalDays -= daysInMonth;
+    bsMonth++;
+    if (bsMonth >= 12) {
+      bsMonth = 0;
+      bsYear++;
+    }
+  }
+  
+  return { year: bsYear, month: bsMonth + 1, day: bsDay };
+}
+
+function getBSDateString() {
+  const bs = adToBS(new Date());
+  const y = toNepaliNumeral(bs.year);
+  const m = toNepaliNumeral(String(bs.month).padStart(2, '0'));
+  const d = toNepaliNumeral(String(bs.day).padStart(2, '0'));
+  return `${y}/${m}/${d}`;
+}
+
+function getBSDateFull() {
+  const bs = adToBS(new Date());
+  return `${toNepaliNumeral(bs.year)} ${BS_MONTHS_NP[bs.month - 1]} ${toNepaliNumeral(bs.day)}`;
+}
+
+
+// ==========================================
+//  2. AUTOCOMPLETE DATA
+// ==========================================
+const SUGGESTIONS = {
+  designations: [
+    'प्रमुख जिल्ला अधिकारी','वडा अध्यक्ष','नगर प्रमुख (मेयर)','उपमेयर',
+    'अध्यक्ष (गाउँपालिका)','उपाध्यक्ष (गाउँपालिका)',
+    'प्रमुख प्रशासकीय अधिकृत','प्रदेश प्रमुख','मुख्यमन्त्री',
+    'सचिव','निर्देशक','प्रमुख','उपप्रमुख',
+    'प्रधानाध्यापक','क्याम्पस प्रमुख','डीन',
+    'प्रहरी प्रमुख','प्रमुख, भूमि राजस्व कार्यालय',
+    'कोष प्रमुख','लेखा अधिकृत','सूचना अधिकारी',
+    'मन्त्री','राज्यमन्त्री','स्वास्थ्य निर्देशक',
+    'अस्पताल निर्देशक','विभागीय प्रमुख',
+    'कार्यालय प्रमुख','शाखा अधिकृत',
+  ],
+  offices: [
+    'जिल्ला प्रशासन कार्यालय','वडा कार्यालय',
+    'नगरपालिका कार्यालय','महानगरपालिका कार्यालय',
+    'उपमहानगरपालिका कार्यालय','गाउँपालिका कार्यालय',
+    'भूमि राजस्व कार्यालय','मालपोत कार्यालय',
+    'नापी कार्यालय','कर कार्यालय',
+    'जिल्ला शिक्षा कार्यालय','शिक्षा विकास निर्देशनालय',
+    'प्रहरी कार्यालय','जिल्ला प्रहरी कार्यालय',
+    'अस्पताल','स्वास्थ्य कार्यालय','जिल्ला अस्पताल',
+    'विद्यालय','क्याम्पस','विश्वविद्यालय',
+    'यातायात व्यवस्था कार्यालय','कोष तथा लेखा नियन्त्रक कार्यालय',
+    'सामाजिक सुरक्षा कोष','श्रम कार्यालय',
+    'बैंक','सहकारी संस्था','कम्पनी','कारखाना',
+    'दूतावास','राजदूतावास',
+  ],
+  districts: [
+    'काठमाडौं','भक्तपुर','ललितपुर','काभ्रेपलाञ्चोक','नुवाकोट','रसुवा',
+    'धादिङ','सिन्धुपाल्चोक','दोलखा','रामेछाप','सिन्धुली','मकवानपुर',
+    'चितवन','बारा','पर्सा','रौतहट','सर्लाही','महोत्तरी','धनुषा',
+    'सप्तरी','सिराहा','उदयपुर','खोटाङ','ओखलढुंगा','सोलुखुम्बु',
+    'संखुवासभा','तेह्रथुम','धनकुटा','भोजपुर','ताप्लेजुङ',
+    'पाँचथर','इलाम','झापा','मोरङ','सुनसरी',
+    'गोरखा','तनहुँ','लम्जुङ','मनाङ','स्याङ्जा','कास्की',
+    'म्याग्दी','मुस्ताङ','पर्वत','बागलुङ',
+    'गुल्मी','पाल्पा','अर्घाखाँची','रुपन्देही','कपिलवस्तु',
+    'नवलपरासी (बर्दघाट सुस्ता पूर्व)','नवलपरासी (बर्दघाट सुस्ता पश्चिम)',
+    'प्युठान','रोल्पा','दाङ','बाँके','बर्दिया',
+    'सुर्खेत','दैलेख','जाजरकोट','सल्यान',
+    'रुकुम (पूर्वी भाग)','रुकुम (पश्चिमी भाग)',
+    'डोल्पा','जुम्ला','कालिकोट','मुगु','हुम्ला',
+    'कैलाली','कञ्चनपुर','डडेल्धुरा','बैतडी','दार्चुला',
+    'बाजुरा','बाजहाङ','अछाम','डोटी',
+  ],
+};
+
+
+// ==========================================
+//  3. AUTOCOMPLETE LOGIC
+// ==========================================
+let activeAC = null;
+
+function setupAutocomplete(inputEl, listEl, dataKey) {
+  const data = SUGGESTIONS[dataKey] || [];
+  let activeIdx = -1;
+
+  function render(filter) {
+    const val = (filter || '').trim().toLowerCase();
+    if (!val) { listEl.classList.remove('show'); return; }
+    
+    const matches = data.filter(item => item.toLowerCase().includes(val));
+    if (matches.length === 0) { listEl.classList.remove('show'); return; }
+    
+    listEl.innerHTML = matches.slice(0, 10).map((item, i) => {
+      const highlighted = item.replace(
+        new RegExp(`(${val.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'),
+        '<mark>$1</mark>'
+      );
+      return `<div class="autocomplete-item" data-index="${i}">${highlighted}</div>`;
+    }).join('');
+    
+    activeIdx = -1;
+    listEl.classList.add('show');
+  }
+
+  inputEl.addEventListener('input', () => render(inputEl.value));
+  inputEl.addEventListener('focus', () => { if (inputEl.value.trim()) render(inputEl.value); });
+
+  inputEl.addEventListener('keydown', (e) => {
+    const items = listEl.querySelectorAll('.autocomplete-item');
+    if (!listEl.classList.contains('show') || items.length === 0) return;
+    
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIdx = Math.min(activeIdx + 1, items.length - 1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIdx = Math.max(activeIdx - 1, 0);
+    } else if (e.key === 'Enter' && activeIdx >= 0) {
+      e.preventDefault();
+      inputEl.value = data.filter(item => 
+        item.toLowerCase().includes(inputEl.value.trim().toLowerCase())
+      )[activeIdx] || inputEl.value;
+      listEl.classList.remove('show');
+      return;
+    } else if (e.key === 'Escape') {
+      listEl.classList.remove('show');
+      return;
+    } else { return; }
+    
+    items.forEach((el, i) => el.classList.toggle('active', i === activeIdx));
+    if (items[activeIdx]) items[activeIdx].scrollIntoView({ block: 'nearest' });
+  });
+
+  listEl.addEventListener('click', (e) => {
+    const item = e.target.closest('.autocomplete-item');
+    if (!item) return;
+    const idx = parseInt(item.dataset.index);
+    const matches = data.filter(d => d.toLowerCase().includes(inputEl.value.trim().toLowerCase()));
+    inputEl.value = matches[idx] || inputEl.value;
+    listEl.classList.remove('show');
+    inputEl.focus();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!inputEl.contains(e.target) && !listEl.contains(e.target)) {
+      listEl.classList.remove('show');
+    }
+  });
+}
+
+
+// ==========================================
+//  4. API KEY MANAGEMENT
+// ==========================================
+function saveApiKey() {
+  const key = document.getElementById('apiKey').value.trim();
+  if (key) {
+    localStorage.setItem('gemini_api_key', key);
+    updateApiStatus(true);
+  } else {
+    localStorage.removeItem('gemini_api_key');
+    updateApiStatus(false);
+  }
+}
+
+function loadApiKey() {
+  const key = localStorage.getItem('gemini_api_key') || '';
+  document.getElementById('apiKey').value = key;
+  updateApiStatus(!!key);
+  if (key) {
+    document.getElementById('apiConfig').removeAttribute('open');
+  }
+}
+
+function updateApiStatus(connected) {
+  const el = document.getElementById('apiStatus');
+  if (connected) {
+    el.className = 'api-status connected';
+    el.textContent = '✓ API Key सेट भयो';
+  } else {
+    el.className = 'api-status missing';
+    el.textContent = 'API Key आवश्यक छ';
+  }
+}
+
+
+// ==========================================
+//  5. FORM VALIDATION
+// ==========================================
+function validateForm() {
+  const required = [
+    { id: 'designation', fg: 'fg-designation' },
+    { id: 'officeName', fg: 'fg-officeName' },
+    { id: 'nepaliDate', fg: 'fg-date' },
+    { id: 'subject', fg: 'fg-subject' },
+    { id: 'purpose', fg: 'fg-purpose' },
+    { id: 'fullName', fg: 'fg-fullName' },
+  ];
+  
+  let valid = true;
+  let firstError = null;
+  
+  // Clear previous errors
+  document.querySelectorAll('.field-group').forEach(fg => fg.classList.remove('has-error'));
+  
+  for (const field of required) {
+    const val = document.getElementById(field.id).value.trim();
+    if (!val) {
+      document.getElementById(field.fg).classList.add('has-error');
+      if (!firstError) firstError = document.getElementById(field.fg);
+      valid = false;
+    }
+  }
+  
+  if (firstError) {
+    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  
+  return valid;
+}
+
+
+// ==========================================
+//  6. FORM DATA COLLECTION
+// ==========================================
+function getFormData() {
+  return {
+    designation: document.getElementById('designation').value.trim(),
+    officeName: document.getElementById('officeName').value.trim(),
+    officeAddress: document.getElementById('officeAddress').value.trim(),
+    district: document.getElementById('district').value.trim(),
+    date: document.getElementById('nepaliDate').value.trim(),
+    subject: document.getElementById('subject').value.trim(),
+    purpose: document.getElementById('purpose').value.trim(),
+    additional: document.getElementById('additional').value.trim(),
+    fullName: document.getElementById('fullName').value.trim(),
+    permanentAddress: document.getElementById('permanentAddress').value.trim(),
+    currentAddress: document.getElementById('currentAddress').value.trim(),
+    contact: document.getElementById('contact').value.trim(),
+  };
+}
+
+
+// ==========================================
+//  7. AI GENERATION
+// ==========================================
+function buildPrompt(data) {
+  let recipientLine = `श्री ${data.designation}`;
+  let officeLine = data.officeName;
+  if (data.officeAddress) officeLine += `, ${data.officeAddress}`;
+  if (data.district) officeLine += `, ${data.district}`;
+
+  return `तपाईं एक अनुभवी नेपाली सरकारी निवेदन लेखक हुनुहुन्छ। तलको जानकारीको आधारमा एउटा औपचारिक नेपाली निवेदन (application) तयार गर्नुहोस्।
+
+## प्रदान गरिएको जानकारी:
+
+**प्राप्तकर्ता:**
+- पद: ${data.designation}
+- कार्यालय: ${data.officeName}
+${data.officeAddress ? `- ठेगाना: ${data.officeAddress}` : ''}
+${data.district ? `- जिल्ला: ${data.district}` : ''}
+
+**निवेदन:**
+- मिति: ${data.date}
+- विषय: ${data.subject}
+- उद्देश्य: ${data.purpose}
+${data.additional ? `- थप जानकारी: ${data.additional}` : ''}
+
+**निवेदक:**
+- नाम: ${data.fullName}
+${data.permanentAddress ? `- स्थायी ठेगाना: ${data.permanentAddress}` : ''}
+${data.currentAddress ? `- हालको ठेगाना: ${data.currentAddress}` : ''}
+${data.contact ? `- सम्पर्क: ${data.contact}` : ''}
+
+## निर्देशनहरू:
+1. मानक नेपाली औपचारिक निवेदन ढाँचा (format) अनुसार लेख्नुहोस्।
+2. निवेदनको उद्देश्य अनुसार ढाँचा र भाषा अनुकूल गर्नुहोस् — सबै निवेदनलाई एउटै template मा नराख्नुहोस्।
+3. उचित सम्बोधन, मिति, विषय, मूल भाग, र हस्ताक्षर खण्ड समावेश गर्नुहोस्।
+4. औपचारिक र सम्मानजनक नेपाली भाषा प्रयोग गर्नुहोस्।
+5. निवेदनको अन्त्यमा निवेदकको नाम, ठेगाना, सम्पर्क नम्बर र मिति राख्नुहोस्।
+6. केवल निवेदनको text मात्र दिनुहोस्, कुनै व्याख्या वा markdown formatting नदिनुहोस्।
+7. निवेदन सम्पूर्ण र प्रयोग गर्न तयार हुनुपर्छ।`;
+}
+
+async function generateWithAI(data) {
+  const apiKey = localStorage.getItem('gemini_api_key');
+  if (!apiKey) {
+    throw new Error('API Key सेट गरिएको छैन। कृपया माथिको "Gemini API Key सेटिङ" खोलेर API Key राख्नुहोस्।');
+  }
+
+  const prompt = buildPrompt(data);
+  
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: 4096,
+        }
+      })
+    }
+  );
+
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    if (response.status === 400) throw new Error('अवैध API Key। कृपया सही Gemini API Key राख्नुहोस्।');
+    if (response.status === 429) throw new Error('API rate limit भयो। कृपया केही समय पछि पुन: प्रयास गर्नुहोस्।');
+    throw new Error(err?.error?.message || `API Error: ${response.status}`);
+  }
+
+  const result = await response.json();
+  const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!text) throw new Error('AI बाट कुनै प्रतिक्रिया आएन। कृपया पुन: प्रयास गर्नुहोस्।');
+  
+  return text.trim();
+}
+
+
+// ==========================================
+//  8. FORM SUBMISSION
+// ==========================================
+async function handleSubmit(e) {
+  e.preventDefault();
+  
+  if (!validateForm()) {
+    showNotification('कृपया सबै आवश्यक (*) फिल्डहरू भर्नुहोस्।', 'error');
+    return;
+  }
+  
+  const apiKey = localStorage.getItem('gemini_api_key');
+  if (!apiKey) {
+    showNotification('कृपया पहिले Gemini API Key सेट गर्नुहोस्।', 'error');
+    document.getElementById('apiConfig').setAttribute('open', '');
+    document.getElementById('apiKey').focus();
+    return;
+  }
+
+  const data = getFormData();
+  
+  // Show loading
+  document.getElementById('generateBtn').disabled = true;
+  document.getElementById('loadingOverlay').classList.add('show');
+  document.getElementById('resultSection').classList.remove('show');
+  
+  try {
+    const generatedText = await generateWithAI(data);
+    showResult(generatedText);
+    showNotification('निवेदन सफलतापूर्वक तयार भयो! ✓', 'success');
+  } catch (err) {
+    showNotification(err.message, 'error');
+  } finally {
+    document.getElementById('generateBtn').disabled = false;
+    document.getElementById('loadingOverlay').classList.remove('show');
+  }
+}
+
+
+// ==========================================
+//  9. RESULT DISPLAY & EDITING
+// ==========================================
+function showResult(text) {
+  const editor = document.getElementById('documentEditor');
+  const a4Page = document.getElementById('a4Page');
+  
+  editor.textContent = text;
+  a4Page.textContent = text;
+  
+  document.getElementById('resultSection').classList.add('show');
+  toggleMode('edit');
+  
+  setTimeout(() => {
+    document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function toggleMode(mode) {
+  const editContainer = document.getElementById('editContainer');
+  const previewContainer = document.getElementById('previewContainer');
+  const btnEdit = document.getElementById('btnEdit');
+  const btnPreview = document.getElementById('btnPreview');
+  
+  if (mode === 'edit') {
+    editContainer.style.display = 'block';
+    previewContainer.classList.remove('show');
+    btnEdit.classList.add('active');
+    btnPreview.classList.remove('active');
+    document.getElementById('documentEditor').contentEditable = 'true';
+  } else {
+    // Sync content to preview
+    document.getElementById('a4Page').textContent = document.getElementById('documentEditor').textContent;
+    editContainer.style.display = 'none';
+    previewContainer.classList.add('show');
+    btnEdit.classList.remove('active');
+    btnPreview.classList.add('active');
+  }
+}
+
+
+// ==========================================
+//  10. PDF DOWNLOAD
+// ==========================================
+function downloadPDF() {
+  const content = document.getElementById('documentEditor').textContent;
+  if (!content.trim()) {
+    showNotification('डाउनलोड गर्न निवेदन तयार गर्नुहोस्।', 'error');
+    return;
+  }
+
+  // Create a temporary A4-formatted div for PDF
+  const pdfEl = document.createElement('div');
+  pdfEl.style.cssText = `
+    width: 210mm;
+    padding: 25mm 20mm 20mm 25mm;
+    font-family: 'Mukta', sans-serif;
+    font-size: 12pt;
+    line-height: 2;
+    color: #000;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    background: white;
+  `;
+  pdfEl.textContent = content;
+  document.body.appendChild(pdfEl);
+
+  const opt = {
+    margin: 0,
+    filename: 'niwedan.pdf',
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { 
+      scale: 2, 
+      useCORS: true,
+      letterRendering: true,
+    },
+    jsPDF: { 
+      unit: 'mm', 
+      format: 'a4', 
+      orientation: 'portrait' 
+    },
+    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+  };
+
+  showNotification('PDF तयार हुँदैछ...', 'info');
+
+  html2pdf().set(opt).from(pdfEl).save().then(() => {
+    document.body.removeChild(pdfEl);
+    showNotification('PDF सफलतापूर्वक डाउनलोड भयो! ✓', 'success');
+  }).catch(err => {
+    document.body.removeChild(pdfEl);
+    showNotification('PDF बनाउन सकिएन। कृपया Print बटन प्रयोग गरेर "Save as PDF" गर्नुहोस्।', 'error');
+    console.error('PDF error:', err);
+  });
+}
+
+
+// ==========================================
+//  11. UTILITY FUNCTIONS
+// ==========================================
+function copyToClipboard() {
+  const text = document.getElementById('documentEditor').textContent;
+  if (!text.trim()) {
+    showNotification('कपी गर्न निवेदन तयार गर्नुहोस्।', 'error');
+    return;
+  }
+  navigator.clipboard.writeText(text).then(() => {
+    showNotification('क्लिपबोर्डमा कपी भयो! ✓', 'success');
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showNotification('क्लिपबोर्डमा कपी भयो! ✓', 'success');
+  });
+}
+
+function newApplication() {
+  if (confirm('नयाँ निवेदन बनाउनुहुन्छ? हालको निवेदन मेटिनेछ।')) {
+    document.getElementById('resultSection').classList.remove('show');
+    document.getElementById('applicationForm').reset();
+    document.getElementById('nepaliDate').value = getBSDateString();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+let notifTimer = null;
+function showNotification(message, type = 'info') {
+  const el = document.getElementById('notification');
+  el.textContent = message;
+  el.className = `notification ${type} show`;
+  
+  if (notifTimer) clearTimeout(notifTimer);
+  notifTimer = setTimeout(() => {
+    el.classList.remove('show');
+  }, 4500);
+}
+
+
+// ==========================================
+//  12. AUTO-SAVE FORM DATA
+// ==========================================
+function autoSaveForm() {
+  const fields = ['designation','officeName','officeAddress','district',
+                  'subject','purpose','additional','fullName',
+                  'permanentAddress','currentAddress','contact'];
+  const data = {};
+  fields.forEach(id => { data[id] = document.getElementById(id).value; });
+  localStorage.setItem('niwedan_form_data', JSON.stringify(data));
+}
+
+function autoRestoreForm() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('niwedan_form_data') || '{}');
+    Object.keys(saved).forEach(id => {
+      const el = document.getElementById(id);
+      if (el && saved[id]) el.value = saved[id];
+    });
+  } catch(e) {}
+}
+
+
+// ==========================================
+//  13. INITIALIZATION
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  // Set Nepali BS date
+  document.getElementById('nepaliDate').value = getBSDateString();
+  
+  // Load API key
+  loadApiKey();
+  
+  // Restore saved form data
+  autoRestoreForm();
+  
+  // Setup autocomplete for each field
+  setupAutocomplete(
+    document.getElementById('designation'),
+    document.getElementById('ac-designation'),
+    'designations'
+  );
+  setupAutocomplete(
+    document.getElementById('officeName'),
+    document.getElementById('ac-officeName'),
+    'offices'
+  );
+  setupAutocomplete(
+    document.getElementById('district'),
+    document.getElementById('ac-district'),
+    'districts'
+  );
+  
+  // Auto-save form on input
+  document.getElementById('applicationForm').addEventListener('input', () => {
+    clearTimeout(window._saveTimer);
+    window._saveTimer = setTimeout(autoSaveForm, 500);
+  });
+  
+  // Clear validation error on input
+  document.querySelectorAll('.field-input').forEach(input => {
+    input.addEventListener('input', () => {
+      const fg = input.closest('.field-group');
+      if (fg) fg.classList.remove('has-error');
+    });
+  });
+});
+</script>
+</body>
+</html>
